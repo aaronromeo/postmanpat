@@ -84,8 +84,8 @@ services:
       - ${POSTMANPAT_RULESGEN_DATA:-./rulesgen-data}:/data
       - ${POSTMANPAT_RULESGEN_FRAGMENTS:-./config}:/fragments
     restart: unless-stopped
-    expose:
-      - "8092"
+    ports:
+      - "${TAILNET_BIND_ADDR:-127.0.0.1}:8092:8092"
     networks:
       - pi-services
 
